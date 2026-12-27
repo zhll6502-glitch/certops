@@ -466,7 +466,7 @@ await check('daily challenge builds a bounded multi-certification session', asyn
   assert.ok(certsUsed.size <= 3, 'a daily session must not load more than three certifications');
   const html = dom.html();
   assert.ok(html.includes('DAILY CHALLENGE'));
-  assert.ok(html.includes('from-cert'), 'each question shows which certification it came from');
+  sert.ok(html.includes('from-cert'), 'each question shows which certification it came from');
   assert.ok(!html.includes('Flag for Review'), 'daily sessions are linear');
 });
 
@@ -666,6 +666,10 @@ await check('options are native inputs that keep focus, and a new question takes
 
   const id = q.options[1].id;
   dom.focus(`[data-option-id="${id}"]`);
+    dom.input('bank-search', 'DynamoDB permissions');
+  const optionMatch = dom.html();
+  assert.ok(optionMatch.includes('IAM Group with DynamoDB permissions.'), 'search must include answer option text');
+  assert.ok(optionMatch.includes('<strong>1</strong> question'), 'an option-only match should report its question count');
   dom.change('quiz-option', id);
   assert.strictEqual(dom.focused().dataset.optionId, id, 'selecting an option keeps focus on it');
   assert.ok('checked' in dom.focused().attrs);
